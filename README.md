@@ -2,6 +2,8 @@
 
 Sistema de gestión de almacén (WMS) **modular, auditable y bajo estándares internacionales**, para operación en red local (LAN) desde escritorio, tableta y móvil.
 
+Aplicativo de almacenaje de materias primas.
+
 ## Inicio en el PC de planta
 
 Para el uso diario no se necesita Git, Node ni permisos de administrador:

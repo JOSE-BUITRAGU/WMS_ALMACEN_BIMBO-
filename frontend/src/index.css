@@ -1,0 +1,410 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  background-color: #f4f6fa;
+  color: #0d1527;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 5S — Seiketsu: utilitarios estandarizados reutilizables */
+@layer components {
+  /* Label pequeño en mayúsculas para campos y secciones */
+  .label-cap {
+    @apply text-[9px] font-semibold uppercase tracking-wider text-ink-500;
+  }
+  /* Título de tarjeta condensado */
+  .card-title {
+    @apply font-cond text-[14px] font-semibold text-navy tracking-tightish;
+  }
+  /* Subtítulo discreto */
+  .card-sub {
+    @apply text-[10px] text-ink-500 mt-0.5;
+  }
+  /* Tag base */
+  .tag {
+    @apply inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-widish px-1.5 py-0.5 rounded-sm;
+  }
+  .tag-red   { @apply tag bg-red-bg text-red; }
+  .tag-amber { @apply tag bg-amber-bg text-amber; }
+  .tag-green { @apply tag bg-green-bg text-green; }
+  .tag-gray  { @apply tag bg-off-200 text-ink-600; }
+  .tag-navy  { @apply tag bg-navy/10 text-navy; }
+
+  /* Botones del sistema (5 variantes — Seiton: orden estricto) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-medium leading-tight transition-colors whitespace-nowrap;
+  }
+  .btn-navy   { @apply btn bg-navy text-white hover:bg-navy-600 disabled:opacity-50; }
+  .btn-red    { @apply btn bg-red text-white hover:bg-red-500 disabled:opacity-50; }
+  .btn-green  { @apply btn bg-green text-white hover:bg-green-500 disabled:opacity-50; }
+  .btn-white  { @apply btn bg-white text-navy border border-line hover:bg-off disabled:opacity-50; }
+  .btn-ghost  { @apply btn bg-transparent text-ink-600 border border-line hover:bg-off hover:text-navy hover:border-navy; }
+
+  /* Tarjeta blanca con sombra y borde sutil */
+  .card {
+    @apply bg-white border border-line rounded-lg shadow-soft;
+  }
+
+  /* KPI con accent lateral */
+  .kpi {
+    @apply card p-4 pl-5 relative overflow-hidden;
+  }
+  .kpi-accent {
+    @apply absolute left-0 top-0 bottom-0 w-1 rounded-l-lg;
+  }
+  .kpi-value {
+    @apply font-cond text-[32px] font-bold leading-none tracking-tightish;
+  }
+  .kpi-hint {
+    @apply text-[10px] text-ink-500 mt-1;
+  }
+
+  /* Titulo de seccion con linea horizontal despues (legacy .sec-title) */
+  .sec-title {
+    @apply flex items-center gap-3 mb-3;
+  }
+  .sec-title-label {
+    @apply font-cond text-[13px] font-semibold uppercase tracking-widish text-ink-500 leading-none;
+  }
+  .sec-title-line {
+    @apply flex-1 h-px bg-line;
+  }
+  .sec-title-count {
+    @apply text-[11px] text-ink-500 leading-none;
+  }
+
+  /* Tabla del sistema (legacy .ptable) */
+  .ptable {
+    @apply w-full text-[12px] border-collapse;
+  }
+  .ptable thead tr {
+    @apply bg-navy;
+  }
+  .ptable thead th {
+    @apply text-left text-[9px] font-semibold uppercase tracking-wider text-white/85 px-3 py-2.5 whitespace-nowrap;
+  }
+  .ptable tbody td {
+    @apply px-3 py-2 border-b border-line/60 text-ink-600;
+  }
+  .ptable tbody tr:hover td {
+    @apply bg-off;
+  }
+  .ptable tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Barra de filtros (legacy .fbar) */
+  .fbar {
+    @apply card px-4 py-3 flex items-end gap-3 flex-wrap;
+  }
+  .fbar-sep {
+    @apply w-px h-8 bg-line self-end mb-px;
+  }
+
+  /* Estado vacio */
+  .empty-state {
+    @apply card p-10 text-center;
+  }
+  .empty-state-icon {
+    @apply mx-auto w-12 h-12 rounded-full bg-off-200 text-ink-500 flex items-center justify-center mb-3;
+  }
+  .empty-state-title {
+    @apply font-cond text-[16px] text-navy font-semibold;
+  }
+  .empty-state-sub {
+    @apply text-[11px] text-ink-500 mt-1;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    /* z-50: por ENCIMA del sidebar (z-40). Con z-30, en tablets (≥768px el
+       sidebar queda fijo) el modal centrado se metía bajo la columna del
+       sidebar y se veía cortado. Los toasts (z-50, hermanos posteriores en el
+       DOM) y los overlays full-screen (z-60+) conservan su orden. */
+    @apply fixed inset-0 bg-navy/45 backdrop-blur-[1px] flex items-center justify-center z-50 p-4;
+  }
+  .modal-card {
+    @apply card shadow-modal w-full max-h-[92vh] overflow-y-auto;
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-5 py-3 border-b border-line;
+  }
+  .modal-title {
+    @apply font-cond text-[18px] font-semibold text-navy leading-none;
+  }
+  .modal-close {
+    @apply text-ink-500 hover:text-navy text-2xl leading-none px-2 -mr-2;
+  }
+  .modal-body {
+    @apply px-5 py-4;
+  }
+  .modal-footer {
+    @apply flex justify-end gap-2 px-5 py-3 border-t border-line bg-off/60;
+  }
+
+  /* Field label (form) */
+  .field {
+    @apply block;
+  }
+  .field-label {
+    @apply label-cap block mb-1;
+  }
+
+  /* F6-10: objetivo táctil ≥44px para uso con guantes en tableta. Se aplica
+     a botones de acción primaria sin alterar los micro-botones de tabla. */
+  .btn-touch {
+    @apply min-h-[44px] px-5 text-[13px];
+  }
+
+  /* F6-10: toasts no-bloqueantes */
+  .toast-stack {
+    @apply fixed z-50 flex flex-col gap-2 items-stretch;
+    bottom: 1rem; right: 1rem; left: auto; max-width: min(92vw, 26rem);
+  }
+  .toast {
+    @apply flex items-center gap-2.5 w-full text-left px-4 py-3 rounded-lg shadow-modal border text-[13px] font-medium;
+    animation: toast-in .18s ease-out;
+  }
+  .toast-icon { @apply shrink-0; }
+  .toast-msg { @apply leading-snug; }
+  .toast-success { @apply bg-white border-green/40 text-navy; }
+  .toast-success .toast-icon { @apply text-green; }
+  .toast-error { @apply bg-white border-red/50 text-navy; }
+  .toast-error .toast-icon { @apply text-red; }
+  .toast-info { @apply bg-white border-navy/30 text-navy; }
+  .toast-info .toast-icon { @apply text-navy; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* F6-10: en pantallas táctiles, agrandar los micro-botones de tabla para que
+   sean accionables con el dedo sin rediseñar la densidad de escritorio. */
+@media (hover: none) and (pointer: coarse) {
+  .btn { @apply min-h-[40px] px-4 text-[12px]; }
+  select, input:not([type]), input[type=text], input[type=email], input[type=password],
+  input[type=date], input[type=number], input[type=search], input[type=tel],
+  input[type=url], textarea { font-size: 16px; padding: 11px 12px; } /* 16px evita el zoom de iOS */
+}
+
+/* Inputs y selects con el lenguaje del legacy.
+   Fondo blanco siempre para que se distingan tanto sobre .card (blanco)
+   como sobre .modal-body (blanco) y .bg-off (off-white). Borde line-600
+   para garantizar contraste en cualquier superficie.
+   `input:not([type])` es OBLIGATORIO: un <input> sin atributo `type` es de
+   tipo texto por defecto, pero el selector [type=text] NO lo selecciona (el
+   selector mira el atributo, no la propiedad). Sin esto, todo <input> escrito
+   sin `type="text"` quedaba invisible (sin borde ni fondo) en toda la app. */
+select, input:not([type]), input[type=text], input[type=email], input[type=password],
+input[type=date], input[type=number], input[type=search], input[type=tel],
+input[type=url], textarea {
+  background-color: #fff;
+  border: 1.5px solid #b8bfd0;
+  color: #0d1527;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+  -webkit-appearance: none;
+  appearance: none;
+  font-weight: 400;
+  width: 100%;
+  box-shadow: inset 0 1px 2px rgba(13,34,73,.04);
+}
+textarea { resize: vertical; min-height: 60px; }
+select:hover, input:hover:not(:focus), textarea:hover:not(:focus) {
+  border-color: #8a95a8;
+}
+select:focus, input:focus, textarea:focus {
+  border-color: #0d2249;
+  box-shadow: 0 0 0 3px rgba(13,34,73,.12), inset 0 1px 2px rgba(13,34,73,.04);
+  background: #fff;
+}
+input::placeholder, textarea::placeholder { color: #7a85a0; }
+select:disabled, input:disabled, textarea:disabled {
+  background-color: #f4f6fa;
+  color: #7a85a0;
+  cursor: not-allowed;
+}
+/* Caret de select propio (sin appearance native) */
+select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%235a6680' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+/* Sidebar scrollbar fino */
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 2px; }
+
+
+/* F8-10: deck de proyección tipo PowerPoint */
+@keyframes wms-projection-slide-in {
+  from { opacity: 0; transform: translate3d(26px, 0, 0) scale(.992); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes wms-projection-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.wms-projection-slide-enter {
+  animation: wms-projection-slide-in .52s cubic-bezier(.22,.72,.18,1) both;
+}
+.wms-projection-progress {
+  transform-origin: left center;
+  animation-name: wms-projection-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wms-projection-slide-enter,
+  .wms-projection-progress { animation: none !important; }
+}
+
+/* F8-14: recorrido 3D del layout. La cámara se mueve poco para conservar la
+   lectura de los 184 números; el relieve vive en capas CSS y no requiere WebGL. */
+@keyframes wms-layout3d-camera-tour {
+  0%, 100% { transform: perspective(1500px) rotateX(0.8deg) rotateY(-0.35deg) translate3d(0, 0, 0) scale(1); }
+  33% { transform: perspective(1500px) rotateX(1.8deg) rotateY(0.65deg) translate3d(0, -2px, 18px) scale(1.012); }
+  66% { transform: perspective(1500px) rotateX(0.4deg) rotateY(-0.85deg) translate3d(0, 1px, 10px) scale(1.006); }
+}
+@keyframes wms-layout3d-rack-rise {
+  from { opacity: 0; transform: translate3d(0, 12px, -70px) rotateX(-5deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+@keyframes wms-layout3d-floor-flow {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 36px, 36px 0; }
+}
+.wms-layout3d-camera {
+  transform-style: preserve-3d;
+  transform-origin: center 78%;
+  animation: wms-layout3d-camera-tour 14s ease-in-out infinite;
+}
+.wms-layout3d-camera.is-paused,
+.wms-layout3d-camera.is-paused * {
+  animation-play-state: paused !important;
+}
+.wms-layout3d-camera.is-interactive:hover {
+  animation-play-state: paused;
+}
+.wms-layout3d-camera.is-interactive .wms-layout3d-west,
+.wms-layout3d-camera.is-interactive .wms-layout3d-east {
+  transform: none;
+}
+.wms-layout3d-floor {
+  position: absolute;
+  inset: 15% -12% -46%;
+  opacity: .38;
+  transform-origin: center bottom;
+  transform: perspective(760px) rotateX(64deg) scale(1.16);
+  background-image:
+    linear-gradient(rgba(13, 34, 73, .16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 34, 73, .16) 1px, transparent 1px);
+  background-size: 36px 36px;
+  animation: wms-layout3d-floor-flow 5s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 78%, transparent);
+}
+.wms-layout3d-floor.is-dark {
+  opacity: .26;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .18) 1px, transparent 1px);
+}
+.wms-layout3d-west,
+.wms-layout3d-east {
+  transform-style: preserve-3d;
+}
+.wms-layout3d-west { transform: rotateY(1.7deg); transform-origin: right center; }
+.wms-layout3d-east { transform: rotateY(-1.7deg); transform-origin: left center; }
+.wms-layout3d-rack {
+  --rack-side: #763407;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #bd590a;
+  border-radius: 8px;
+  background: #e7ebf1;
+  box-shadow: 0 10px 18px rgba(13, 34, 73, .18), 0 2px 4px rgba(13, 34, 73, .14);
+  transform-style: preserve-3d;
+  animation: wms-layout3d-rack-rise .68s cubic-bezier(.2, .75, .18, 1) both;
+  animation-delay: var(--rack-delay, 0ms);
+}
+.wms-layout3d-rack.is-dark {
+  --rack-side: #482106;
+  background: #0e1a30;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, .42), 0 2px 5px rgba(0, 0, 0, .34);
+}
+.wms-layout3d-rack::before,
+.wms-layout3d-rack::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.wms-layout3d-rack::before {
+  top: 7px;
+  bottom: -6px;
+  width: 8px;
+  background: linear-gradient(to bottom, #9f4706, var(--rack-side));
+  z-index: -1;
+}
+.wms-layout3d-rack.is-west::before {
+  right: -8px;
+  transform: skewY(38deg);
+  transform-origin: left top;
+}
+.wms-layout3d-rack.is-east::before {
+  left: -8px;
+  transform: skewY(-38deg);
+  transform-origin: right top;
+}
+.wms-layout3d-rack::after {
+  left: 7px;
+  right: 7px;
+  top: -6px;
+  height: 6px;
+  background: #f59a3c;
+  transform: skewX(-38deg);
+  opacity: .9;
+  z-index: -1;
+}
+.wms-layout3d-void {
+  border: 1px dashed rgba(92, 102, 121, .32);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, rgba(92, 102, 121, .11) 5px 7px),
+    rgba(255, 255, 255, .18);
+}
+.wms-layout3d-void.is-dark {
+  border-color: rgba(255, 255, 255, .13);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, rgba(255, 255, 255, .08) 5px 7px),
+    rgba(4, 10, 21, .35);
+}
+.wms-layout3d-guide {
+  transform: translateZ(10px);
+  box-shadow: 0 10px 22px rgba(13, 34, 73, .16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wms-layout3d-camera,
+  .wms-layout3d-floor,
+  .wms-layout3d-rack { animation: none !important; }
+}

@@ -1,0 +1,88 @@
+name: CI
+
+# Gate de calidad del WMS (ADR-006 exige tsc + eslint; Fase 6 añade e2e).
+# - frontend: typecheck + build + lint + pruebas.
+# - backend-e2e: levanta PocketBase efímero y corre la suite de invariantes.
+# - windows-scripts: analiza PowerShell 5.1 y bloquea patrones sospechosos en el inicio diario.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["**"]
+
+# Una sola corrida viva por rama: un push nuevo cancela la anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (tsc + build + lint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc -b
+      - name: Build
+        run: npm run build
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests (vitest)
+        run: npm test
+      - name: Encrypted beacon compatibility and plaintext leak checks
+        run: node scripts/test-encrypted-beacon.mjs
+
+  backend-e2e:
+    name: Backend e2e (PocketBase efímero)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Suite e2e de invariantes del WMS
+        run: bash tests/e2e/run.sh
+
+  windows-scripts:
+    name: Windows scripts and EDR-safe launcher
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse WMS PowerShell scripts
+        shell: powershell
+        run: |
+          $files = @(
+            'backend/scripts/publish-ip.ps1',
+            'backend/scripts/configure-encrypted-ip.ps1',
+            'backend/scripts/install-publish-ip-startup.ps1',
+            'backend/scripts/install-lan-startup.ps1',
+            'backend/scripts/bootstrap-uat.ps1',
+            'tests/security/check-cortex-safe-launcher.ps1'
+          )
+          $failed = $false
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file), [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              Write-Host "Syntax errors in $file" -ForegroundColor Red
+              $errors | Format-List | Out-String | Write-Host
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+      - name: Enforce conservative daily-startup policy
+        shell: powershell
+        run: .\tests\security\check-cortex-safe-launcher.ps1

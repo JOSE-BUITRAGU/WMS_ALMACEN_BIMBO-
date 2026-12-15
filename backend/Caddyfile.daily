@@ -1,0 +1,57 @@
+{
+	admin off
+	auto_https off
+}
+
+# Configuracion fija para el arranque diario corporativo.
+# Se ejecuta con el directorio de trabajo en backend, por eso pb_public es
+# relativo y no depende de variables de entorno heredadas por procesos hijos.
+http://:8086 {
+	bind 0.0.0.0
+	request_body {
+		max_size 25MB
+	}
+
+	@blocked_admin {
+		path /_/ /_/* /api/admins /api/admins/* /api/collections/_superusers /api/collections/_superusers/*
+	}
+	handle @blocked_admin {
+		header Cache-Control "no-store"
+		respond "Not found" 404
+	}
+
+	@wms_api {
+		path_regexp allowed ^/api/(?:health|realtime|files/(?:token|(?:users|settings|receipts|quality_checks)/[^/]+/[^/]+)|wms/.*|collections/users/auth-(?:with-password|refresh)|collections/[^/]+/records(?:/[^/]+)?)$
+	}
+	handle @wms_api {
+		header {
+			Cache-Control "no-store"
+			Referrer-Policy "no-referrer"
+			X-Content-Type-Options "nosniff"
+		}
+		reverse_proxy 127.0.0.1:8085 {
+			header_down -Access-Control-Allow-Origin
+			header_down -Access-Control-Allow-Credentials
+			header_down -Access-Control-Allow-Headers
+			header_down -Access-Control-Allow-Methods
+			header_down -Access-Control-Expose-Headers
+			header_down -Access-Control-Max-Age
+		}
+	}
+
+	handle {
+		root * ./pb_public
+		try_files {path} {path}/ /index.html
+		# La interfaz local es pequena y el PC de planta se actualiza por ZIP.
+		# No almacenar HTML/assets evita que el navegador conserve una build
+		# anterior despues de reemplazar backend/pb_public.
+		header {
+			Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+			Pragma "no-cache"
+			Expires "0"
+			Referrer-Policy "no-referrer"
+			X-Content-Type-Options "nosniff"
+		}
+		file_server
+	}
+}

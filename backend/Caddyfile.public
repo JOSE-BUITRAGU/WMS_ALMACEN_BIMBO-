@@ -1,0 +1,66 @@
+{
+	admin off
+	auto_https off
+}
+
+# Gateway local que Tailscale Funnel publica. Expone sólo las rutas que
+# consume WMS; panel, superusuarios y administración de colecciones quedan fuera.
+http://127.0.0.1:8086 {
+	request_body {
+		max_size 25MB
+	}
+
+	# Solo el origen exacto de GitHub Pages puede usar la API desde un
+	# navegador. Las solicitudes de monitoreo sin Origin siguen permitidas.
+	@blocked_origin {
+		header Origin *
+		not header Origin {env.WMS_ALLOWED_ORIGIN}
+	}
+	handle @blocked_origin {
+		header Cache-Control "no-store"
+		header Content-Type "application/json"
+		respond `{"code":403,"message":"Origin not allowed."}` 403
+	}
+
+	@wms_api {
+		path_regexp allowed ^/api/(?:health|realtime|files/(?:token|(?:users|settings|receipts|quality_checks)/[^/]+/[^/]+)|wms/.*|collections/users/auth-(?:with-password|refresh)|collections/[^/]+/records(?:/[^/]+)?)$
+	}
+	@wms_preflight {
+		method OPTIONS
+		header Origin {env.WMS_ALLOWED_ORIGIN}
+		path_regexp preflight_allowed ^/api/(?:health|realtime|files/(?:token|(?:users|settings|receipts|quality_checks)/[^/]+/[^/]+)|wms/.*|collections/users/auth-(?:with-password|refresh)|collections/[^/]+/records(?:/[^/]+)?)$
+	}
+
+	handle @wms_preflight {
+		header Access-Control-Allow-Origin "{http.request.header.Origin}"
+		header Access-Control-Allow-Methods "GET, HEAD, POST, PATCH, DELETE, OPTIONS"
+		header Access-Control-Allow-Headers "Authorization, Content-Type, Accept-Language"
+		header Access-Control-Max-Age "600"
+		header Vary "Origin"
+		respond "" 204
+	}
+
+	handle @wms_api {
+		header {
+			Access-Control-Allow-Origin "{http.request.header.Origin}"
+			Cache-Control "no-store"
+			Referrer-Policy "no-referrer"
+			X-Content-Type-Options "nosniff"
+			Vary "Origin"
+		}
+		reverse_proxy 127.0.0.1:8085 {
+			# PocketBase 0.22 responde CORS con comodín por defecto. Se retiran
+			# esas cabeceras antes de emitir la política exacta del gateway.
+			header_down -Access-Control-Allow-Origin
+			header_down -Access-Control-Allow-Credentials
+			header_down -Access-Control-Allow-Headers
+			header_down -Access-Control-Allow-Methods
+			header_down -Access-Control-Expose-Headers
+			header_down -Access-Control-Max-Age
+		}
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

@@ -1,0 +1,15 @@
+{
+  "_comentario": "Ejecuta scripts/configure-encrypted-ip.ps1 para crear publish-ip.config.json. El archivo real NO se versiona: contiene un token y la clave privada de la baliza.",
+  "puerto": 8086,
+  "canales": {
+    "github_api_cifrada": {
+      "habilitado": false,
+      "_que_es": "Publica ip.enc.json cifrado mediante la API de GitHub. No usa Git y la IP nunca queda visible en el repositorio publico.",
+      "repositorio": "htc480/wms-ip",
+      "rama": "main",
+      "archivo": "ip.enc.json",
+      "token": "",
+      "clave": ""
+    }
+  }
+}

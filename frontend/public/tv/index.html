@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'" />
+    <title>Abrir WMS del almacén</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d2249; color: white; }
+      main { width: min(680px, 86vw); text-align: center; }
+      h1 { font-size: clamp(30px, 6vw, 58px); margin: 0 0 18px; }
+      p { font-size: clamp(17px, 2.5vw, 25px); color: #d7e2f4; min-height: 2.6em; }
+      a { display: none; margin-top: 22px; padding: 18px 30px; border-radius: 10px; background: white; color: #0d2249; font-size: clamp(20px, 3vw, 30px); font-weight: 750; text-decoration: none; }
+      button { margin-top: 18px; padding: 12px 22px; border: 1px solid #9fb2cf; border-radius: 8px; background: transparent; color: white; font-size: 16px; cursor: pointer; }
+      small { display: block; margin-top: 26px; color: #9fb2cf; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>WMS · Planta BCOB</h1>
+      <p id="estado">Buscando el servidor de forma segura…</p>
+      <a id="enlace" href="#">Abrir WMS local</a>
+      <button id="reintentar" type="button">Reintentar</button>
+      <small>El dispositivo debe estar conectado a la red del almacén.</small>
+    </main>
+    <script>
+      (function () {
+        "use strict";
+
+        var BEACON_URL = "https://raw.githubusercontent.com/htc480/wms-ip/main/ip.enc.json";
+        var DEFAULT_PORT = 8086;
+        var KEY_STORAGE = "wms_ip_beacon_key_v1";
+        var estado = document.getElementById("estado");
+        var enlace = document.getElementById("enlace");
+        var reintentar = document.getElementById("reintentar");
+        var params = new URLSearchParams(window.location.search);
+        var hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
+        function cleanAddressBar() {
+          if (!window.history || !window.history.replaceState) return;
+          var clean = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
+          window.history.replaceState(null, "", clean);
+        }
+
+        function getBeaconKey() {
+          var supplied = hashParams.get("clave");
+          try {
+            if (params.has("olvidarClave")) {
+              localStorage.removeItem(KEY_STORAGE);
+              params.delete("olvidarClave");
+            }
+            if (supplied) localStorage.setItem(KEY_STORAGE, supplied);
+            return supplied || localStorage.getItem(KEY_STORAGE) || "";
+          } catch (e) {
+            return supplied || "";
+          }
+        }
+
+        var LS_USER = "wms_tv_usuario";
+        var LS_PASSWORD = "wms_tv_clave";
+        var user = params.get("usuario");
+        var password = params.get("clave");
+        params.delete("usuario");
+        params.delete("clave");
+        try {
+          if (params.has("olvidar")) {
+            localStorage.removeItem(LS_USER);
+            localStorage.removeItem(LS_PASSWORD);
+          }
+          if (user && password) {
+            localStorage.setItem(LS_USER, user);
+            localStorage.setItem(LS_PASSWORD, password);
+          }
+          if (!user || !password) {
+            user = localStorage.getItem(LS_USER);
+            password = localStorage.getItem(LS_PASSWORD);
+          }
+        } catch (e) { }
+        params.delete("olvidar");
+
+        var beaconKey = getBeaconKey();
+        cleanAddressBar();
+
+        var query;
+        if (params.has("app")) {
+          params.delete("app");
+          query = params.toString();
+        } else {
+          query = params.toString() || "tv=1";
+        }
+        if (user && password && /(^|&)tv=1(&|$)/.test(query)) {
+          query += "&usuario=" + encodeURIComponent(user) + "&clave=" + encodeURIComponent(password);
+        }
+
+        function base64UrlToBytes(value) {
+          var normalized = String(value || "").replace(/-/g, "+").replace(/_/g, "/");
+          while (normalized.length % 4) normalized += "=";
+          var binary = atob(normalized);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+          return bytes;
+        }
+
+        function concatBytes(first, second) {
+          var output = new Uint8Array(first.length + second.length);
+          output.set(first, 0);
+          output.set(second, first.length);
+          return output;
+        }
+
+        async function deriveKey(master, context) {
+          var contextBytes = new TextEncoder().encode(context);
+          var digest = await crypto.subtle.digest("SHA-256", concatBytes(master, contextBytes));
+          return new Uint8Array(digest);
+        }
+
+        async function decryptBeacon(envelope, sharedKey) {
+          if (!window.crypto || !crypto.subtle) throw new Error("este navegador no admite cifrado seguro");
+          if (!envelope || envelope.v !== 1 || envelope.alg !== "A256CBC-HS256") {
+            throw new Error("formato de baliza no reconocido");
+          }
+
+          var master = base64UrlToBytes(sharedKey);
+          if (master.length !== 32) throw new Error("la clave privada no es valida");
+          var iv = base64UrlToBytes(envelope.iv);
+          var cipherText = base64UrlToBytes(envelope.ct);
+          var mac = base64UrlToBytes(envelope.mac);
+          if (iv.length !== 16 || !cipherText.length || mac.length !== 32) {
+            throw new Error("baliza cifrada incompleta");
+          }
+
+          var encBytes = await deriveKey(master, "wms-ip-v1:enc");
+          var macBytes = await deriveKey(master, "wms-ip-v1:mac");
+          var hmacKey = await crypto.subtle.importKey(
+            "raw", macBytes, { name: "HMAC", hash: "SHA-256" }, false, ["verify"]
+          );
+          var authentic = await crypto.subtle.verify(
+            "HMAC", hmacKey, mac, concatBytes(iv, cipherText)
+          );
+          if (!authentic) throw new Error("clave incorrecta o baliza alterada");
+
+          var aesKey = await crypto.subtle.importKey("raw", encBytes, "AES-CBC", false, ["decrypt"]);
+          var clearBuffer = await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, aesKey, cipherText);
+          return JSON.parse(new TextDecoder().decode(clearBuffer));
+        }
+
+        function isPrivateIPv4(ip) {
+          var match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(ip || "").trim());
+          if (!match) return false;
+          var octets = [Number(match[1]), Number(match[2]), Number(match[3]), Number(match[4])];
+          if (octets.some(function (item) { return item > 255; })) return false;
+          return octets[0] === 10 ||
+            (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
+            (octets[0] === 192 && octets[1] === 168);
+        }
+
+        function goToWms(ip, port) {
+          var selectedPort = Number(port);
+          if (!(selectedPort >= 1 && selectedPort <= 65535)) selectedPort = DEFAULT_PORT;
+          var destination = "http://" + String(ip).trim() + ":" + selectedPort + "/" + (query ? "?" + query : "");
+          enlace.href = destination;
+          enlace.style.display = "inline-block";
+          estado.textContent = "Servidor encontrado. Abriendo el WMS…";
+          window.location.replace(destination);
+        }
+
+        var attempt = 0;
+        var retryTimer = null;
+        async function consult() {
+          if (retryTimer) clearTimeout(retryTimer);
+          if (!beaconKey) {
+            estado.textContent = "Este dispositivo aun no esta autorizado. Abre aqui el enlace privado generado por el PC del WMS.";
+            return;
+          }
+          estado.textContent = "Buscando el servidor de forma segura…";
+          try {
+            var separator = BEACON_URL.indexOf("?") === -1 ? "?" : "&";
+            var response = await fetch(BEACON_URL + separator + "nc=" + Date.now(), {
+              cache: "no-store",
+              mode: "cors"
+            });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            var envelope = await response.json();
+            var beacon = await decryptBeacon(envelope, beaconKey);
+            if (!isPrivateIPv4(beacon.ip)) throw new Error("la baliza no contiene una IP privada valida");
+            attempt = 0;
+            goToWms(beacon.ip, beacon.puerto);
+          } catch (error) {
+            attempt += 1;
+            estado.textContent = "No fue posible encontrar el WMS (" + error.message + "). Reintentando…";
+            retryTimer = setTimeout(consult, Math.min(15000, 2000 * attempt));
+          }
+        }
+
+        reintentar.addEventListener("click", function () {
+          attempt = 0;
+          consult();
+        });
+        consult();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+# PocketBase: datos y binarios nunca se versionan
+pb_data/
+pb_public/uploads/
+pocketbase
+pocketbase.exe
+caddy.exe
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+backend/publish-ip.config.json
+backend/publish-ip.state.json
+backend/enlace-tv-privado.txt
+*.key
+*.pem
+secrets/
+snapshots/
+migration-output/
+wms-pocketbase-*/
+
+# Dependencias
+node_modules/
+
+# Artefactos de build
+dist/
+build/
+out/
+.next/
+.cache/
+.parcel-cache/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores e IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

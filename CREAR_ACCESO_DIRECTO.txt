@@ -1,0 +1,24 @@
+CREAR EL ACCESO DIRECTO DEL WMS SIN SCRIPTS
+===========================================
+
+En equipos corporativos administrados por Cortex XDR, el acceso directo se
+crea con la función normal de Windows. No se usa PowerShell, COM ni una tarea
+programada.
+
+1. Abre la carpeta del WMS.
+2. Haz clic derecho sobre iniciar-servidor.bat.
+3. En Windows 11 selecciona "Mostrar mas opciones".
+4. Selecciona "Enviar a" > "Escritorio (crear acceso directo)".
+5. En el escritorio cambia el nombre a "Iniciar WMS BCOB".
+
+No copies solamente el archivo .bat al escritorio: crea un acceso directo para
+que el archivo siga ejecutandose desde la carpeta completa del WMS.
+
+Uso diario:
+- Enciende el PC e inicia sesion.
+- Haz doble clic en "Iniciar WMS BCOB".
+- Espera el mensaje verde "WMS LISTO".
+
+El inicio diario no descarga programas, no cambia politicas de PowerShell, no
+crea persistencia y no oculta procesos. PocketBase y Caddy quedan visibles como
+ventanas minimizadas para que el comportamiento sea auditable por el EDR.

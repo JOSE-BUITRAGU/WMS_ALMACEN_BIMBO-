@@ -1,0 +1,53 @@
+ACTUALIZAR EL WMS DESDE UN ZIP, SIN GIT Y SIN ADMIN
+====================================================
+
+IMPORTANTE
+----------
+- Nunca borres backend\pb_data: alli esta la base de datos de la planta.
+- El ZIP de GitHub no trae pocketbase.exe, caddy.exe ni pb_data.
+- Debes copiar el contenido nuevo SOBRE la carpeta instalada del WMS, no dejar
+  una carpeta wms-main nueva dentro de la carpeta vieja.
+- El acceso directo del escritorio puede seguir apuntando a una carpeta vieja.
+
+PROCEDIMIENTO SEGURO
+--------------------
+1. Confirma que no haya operaciones activas en el WMS.
+2. Cierra las ventanas minimizadas "WMS Gateway" y "WMS PocketBase". Si no las
+   encuentras, reinicia el PC; no se necesitan permisos de administrador.
+3. Haz una copia de respaldo de backend\pb_data.
+4. Extrae el ZIP en una carpeta temporal.
+5. Copia TODO el contenido extraido sobre la carpeta instalada del WMS y acepta
+   Reemplazar archivos. Conserva dentro de esa carpeta:
+   - backend\pb_data
+   - backend\pocketbase.exe
+   - backend\caddy.exe
+   - backend\publish-ip.config.json, si existe
+6. Comprueba que no haya una estructura anidada como:
+      WMS\wms-main\backend
+   La estructura correcta es:
+      WMS\iniciar-servidor.bat
+      WMS\backend\pb_public\index.html
+      WMS\backend\pb_data\data.db
+7. Ejecuta iniciar-servidor.bat DESDE ESA MISMA CARPETA.
+8. El lanzador compara el asset local con el que entrega el puerto 8086. Si una
+   copia anterior sigue activa, reinicia solo Caddy para servir la carpeta nueva.
+9. Recrea el acceso directo del escritorio si la ruta de instalacion cambio.
+
+COMPROBACION RAPIDA
+-------------------
+Abre PowerShell dentro de la carpeta instalada y ejecuta:
+
+  $local = Get-Content .\backend\pb_public\index.html -Raw
+  $web = (Invoke-RestMethod http://127.0.0.1:8086/)
+  [regex]::Match($local,'/assets/index-[A-Za-z0-9_-]+\.js').Value
+  [regex]::Match([string]$web,'/assets/index-[A-Za-z0-9_-]+\.js').Value
+
+Los dos nombres deben ser identicos. Si no lo son, cierra "WMS Gateway" o
+reinicia el PC y vuelve a ejecutar iniciar-servidor.bat desde la carpeta nueva.
+
+URL CORRECTA
+------------
+- Acceso local: http://127.0.0.1:8086/
+- Modo TV:      http://127.0.0.1:8086/?tv=1
+
+No uses el puerto 8085 para la interfaz; 8085 es el PocketBase interno.

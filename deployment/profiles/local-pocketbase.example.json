@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "application": "wms",
+  "backendMode": "local-pocketbase",
+  "apiOrigin": "https://replace-with-wms-funnel.example.ts.net",
+  "apiContract": "wms-api-v1",
+  "systemOfRecord": "pocketbase-sqlite-local",
+  "fileStore": "pocketbase-local",
+  "containsSecrets": false
+}

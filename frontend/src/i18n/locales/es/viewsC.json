@@ -1,0 +1,235 @@
+{
+  "dashboard": {
+    "title": "Tablero",
+    "subtitle": "Visión general del almacén",
+    "sessionOf": "Sesión de",
+    "indicadoresVivo": "Indicadores en vivo",
+    "accesosRapidos": "Accesos rápidos",
+    "cards": {
+      "lotesLiberados": "Lotes liberados",
+      "lotesLiberadosHint": "disponibles para picking",
+      "cuarentena": "En cuarentena",
+      "cuarentenaHint": "esperando inspección QA",
+      "alertasActivas": "Alertas activas",
+      "alertasActivasHint_one": "{{count}} crítica",
+      "alertasActivasHint_other": "{{count}} críticas",
+      "ubicaciones": "Ubicaciones",
+      "ubicacionesHint_one": "{{count}} para alérgenos",
+      "ubicacionesHint_other": "{{count}} para alérgenos",
+      "materiales": "Materiales activos",
+      "materialesHint": "catálogo maestro",
+      "proveedores": "Proveedores",
+      "proveedoresHint": "activos en el sistema"
+    },
+    "accesos": {
+      "recepcionLabel": "Registrar recepción",
+      "recepcionDesc": "Material que llega",
+      "cuarentenaLabel": "Inspeccionar QA",
+      "cuarentenaDesc": "Liberar / rechazar",
+      "mapaLabel": "Mapa del almacén",
+      "mapaDesc": "Ver ocupación",
+      "despachoLabel": "Despachar (FEFO)",
+      "despachoDesc": "Salida sugerida"
+    }
+  },
+  "analisis": {
+    "title": "Análisis",
+    "subtitle": "Indicadores derivados del ledger de eventos (últimas 500 transacciones)",
+    "indicadores": "Indicadores",
+    "topMotivos": "Top motivos de salida",
+    "ultimosMov": "Últimos movimientos",
+    "sinDatos": "Sin datos.",
+    "sinMovimientos": "Sin movimientos.",
+    "count": "{{shown}} de {{total}}",
+    "cards": {
+      "entradas": "Entradas",
+      "entradasHint": "{{cantidad}} unidades",
+      "despachos": "Despachos externos",
+      "despachosHint": "{{cantidad}} u. total",
+      "consumos": "Consumos línea",
+      "liberaciones": "Liberaciones QA",
+      "rechazos": "Rechazos QA",
+      "tasaRechazo": "Tasa de rechazo"
+    },
+    "th": {
+      "fecha": "Fecha",
+      "accion": "Acción",
+      "delta": "Δ",
+      "motivo": "Motivo",
+      "documento": "Documento"
+    }
+  },
+  "traza": {
+    "title": "Trazabilidad",
+    "subtitle": "Atrás (proveedor → recepción) · interna (ledger) · adelante (consumos / despachos)",
+    "buscarLote": "Buscar lote",
+    "buscarBtn": "Buscar",
+    "placeholder": "Número de lote o código GS1…",
+    "buscando": "Buscando…",
+    "notFound": "No se encontró ningún lote con ese número o GS1.",
+    "secAtras": "Atrás",
+    "secAtrasSub": "Origen y recepción",
+    "secEstado": "Estado actual",
+    "secEstadoSub": "Posición y disponibilidad",
+    "secAdelante": "Adelante",
+    "secAdelanteSub": "Resumen de salidas",
+    "proveedor": "Proveedor",
+    "material": "Material",
+    "numLote": "N° lote",
+    "gs1": "GS1",
+    "recepcion": "Recepción",
+    "vencimiento": "Vencimiento",
+    "estado": "Estado",
+    "cantidad": "Cantidad",
+    "ubicacion": "Ubicación",
+    "ultimoMov": "Último mov.",
+    "consumos": "Consumos",
+    "despachos": "Despachos",
+    "totalSalido": "Total salido",
+    "eventos_one": "{{count}} evento",
+    "eventos_other": "{{count}} eventos",
+    "lineaTiempo": "Línea de tiempo",
+    "movimientos_one": "{{count}} movimiento",
+    "movimientos_other": "{{count}} movimientos",
+    "th": {
+      "fecha": "Fecha",
+      "accion": "Acción",
+      "delta": "Δ",
+      "ubicacion": "Ubicación",
+      "motivo": "Motivo",
+      "usuario": "Usuario",
+      "documento": "Documento"
+    },
+    "sinMovimientos": "Sin movimientos registrados.",
+    "emptyTitle": "Busca un lote",
+    "emptySub": "Escribe el número de lote del proveedor o el código GS1 para ver toda su historia."
+  },
+  "alertas": {
+    "title": "Alertas",
+    "subtitle": "Eventos calculados server-side (vencimientos, estancamientos, concentración…)",
+    "countLabelTotales": "totales",
+    "countLabel": {
+      "activa": "activas",
+      "silenciada": "silenciadas",
+      "resuelta": "resueltas"
+    },
+    "filtros": {
+      "activa": "Activas",
+      "silenciada": "Silenciadas",
+      "resuelta": "Resueltas",
+      "all": "Todas"
+    },
+    "empty": {
+      "activa": "Sin alertas activas",
+      "silenciada": "Sin alertas silenciadas",
+      "resuelta": "Sin alertas resueltas",
+      "all": "Sin alertas"
+    },
+    "emptySub": "El sistema revisa cada 10 minutos vencimientos, estancamientos y concentración.",
+    "resolver": "Resolver",
+    "lote": "Lote",
+    "ubicacion": "Ubicación",
+    "tipos": {
+      "vencimiento": "Vencido",
+      "proximo_a_vencer": "Próximo a vencer",
+      "estancado": "Estancado",
+      "concentracion_riesgo": "Concentración",
+      "alergeno_mal_ubicado": "Alérgeno mal ubicado",
+      "bajo_inventario": "Bajo inventario",
+      "cuarentena_excedida": "Cuarentena excedida",
+      "repaletizacion": "Repaletizado pendiente"
+    }
+  },
+  "exactitud": {
+    "title": "Exactitud de inventario",
+    "subtitle": "KPI 100% por conteos cíclicos · drill-down por zona y causa de ajuste",
+    "todosConteos": "Todos los conteos ({{count}})",
+    "kpi": {
+      "exactitud": "Exactitud",
+      "exactitudHint": "{{sinDiff}} de {{contadas}} líneas sin diferencia",
+      "lineasContadas": "Líneas contadas",
+      "lineasContadasHint_one": "{{count}} línea total",
+      "lineasContadasHint_other": "{{count}} líneas totales",
+      "conDiferencia": "Con diferencia",
+      "conDiferenciaHint_one": "{{count}} con ajuste aplicado",
+      "conDiferenciaHint_other": "{{count}} con ajuste aplicado",
+      "pendientes": "Pendientes",
+      "pendientesHint": "con diferencia, sin ajuste aplicado"
+    },
+    "porZona": "Por zona",
+    "porCausa": "Por causa de ajuste",
+    "sinDatosZona": "Sin datos. Inicia un conteo cíclico para empezar.",
+    "sinAjustes": "Sin ajustes registrados.",
+    "thZona": {
+      "zona": "Zona",
+      "tipo": "Tipo",
+      "lineas": "Líneas",
+      "contadas": "Contadas",
+      "sinDif": "Sin dif.",
+      "conDif": "Con dif.",
+      "exactitud": "Exactitud",
+      "deltaNeto": "Δ neto"
+    },
+    "thCausa": {
+      "causa": "Causa",
+      "ocurrencias": "Ocurrencias",
+      "deltaAbs": "Δ absoluto",
+      "deltaNeto": "Δ neto",
+      "pctTotal": "% del total ajustes"
+    }
+  },
+  "ubicaciones": {
+    "subtitle": "Catálogo de posiciones físicas (racks, cuartos)",
+    "countLabel": "ubicaciones · {{mostradas}} mostradas",
+    "buscar": "Buscar",
+    "placeholder": "Código, etiqueta o zona…",
+    "tipo": "Tipo",
+    "racks": "Racks",
+    "cuartoFrio": "Cuarto frío",
+    "conservacion": "Conservación",
+    "th": {
+      "codigo": "Código",
+      "tipo": "Tipo",
+      "zona": "Zona",
+      "etiqueta": "Etiqueta",
+      "marca": "Marca"
+    },
+    "mostrando": "Mostrando primeras 250 de {{total}}. Afina el filtro para ver el resto."
+  },
+  "qr": {
+    "title": "Etiquetas QR de ubicaciones",
+    "subtitle": "Genera hojas imprimibles con un QR por posición · escanéalos con cualquier lector USB o cámara",
+    "countLabel": "seleccionadas",
+    "imprimir": "Imprimir ({{count}})",
+    "imprimirTitle": "Abre el diálogo de impresión del navegador",
+    "soloSupervisor": "Sólo supervisor/admin",
+    "placeholder": "Buscar código o etiqueta…",
+    "todasZonas": "Todas las zonas ({{count}})",
+    "deseleccionar": "Deseleccionar {{count}}",
+    "seleccionar": "Seleccionar {{count}}",
+    "th": {
+      "codigo": "Código",
+      "zona": "Zona",
+      "etiqueta": "Etiqueta",
+      "tipo": "Tipo"
+    },
+    "sinUbicaciones": "Sin ubicaciones.",
+    "previewTitle_one": "Vista previa de impresión ({{count}} etiqueta)",
+    "previewTitle_other": "Vista previa de impresión ({{count}} etiquetas)",
+    "zonaLabel": "Zona:"
+  },
+  "scanner": {
+    "placeholder": "Escanea o teclea código (GS1-128 / QR)…",
+    "textoPlano": "Texto plano (sin AIs GS1): \"{{texto}}\"",
+    "lote": "Lote:",
+    "vence": "Vence:",
+    "cant": "Cant:",
+    "peso": "Peso:",
+    "camaraTitulo": "Escanear con cámara",
+    "camaraHint": "Apunta la cámara al código QR o de barras.",
+    "camaraNoSoportado": "Este navegador no permite escanear con cámara. Usa un lector USB o Chrome en Android.",
+    "camaraHttps": "La cámara requiere conexión segura (HTTPS). Pide a TI habilitar HTTPS en el servidor del WMS, o usa un lector USB.",
+    "camaraPermiso": "Permiso de cámara denegado. Habilítalo en los ajustes del navegador y vuelve a intentar.",
+    "camaraError": "No se pudo iniciar la cámara: {{detalle}}"
+  }
+}

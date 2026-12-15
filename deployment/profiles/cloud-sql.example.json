@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "application": "wms",
+  "backendMode": "cloud-sql",
+  "apiOrigin": "https://replace-with-authorized-wms-api.example.com",
+  "apiContract": "wms-api-v1",
+  "systemOfRecord": "azure-sql-or-authorized-sql",
+  "fileStore": "private-authorized-object-storage",
+  "containsSecrets": false
+}

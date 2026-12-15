@@ -1,0 +1,82 @@
+name: Publicar WMS en GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Validar endpoint remoto
+        env:
+          WMS_API_URL: ${{ vars.WMS_API_URL || vars.POCKETBASE_URL }}
+          WMS_BACKEND_MODE: ${{ vars.WMS_BACKEND_MODE || 'local-pocketbase' }}
+        run: |
+          if [ -z "$WMS_API_URL" ]; then
+            echo "::warning::WMS_API_URL no está configurada. La interfaz se publicará y mostrará el aviso de base de datos no disponible."
+          else
+            node -e '
+              const raw = process.env.WMS_API_URL.trim();
+              const url = new URL(raw);
+              if (url.protocol !== "https:" || url.username || url.password ||
+                  url.pathname !== "/" || url.search || url.hash || url.origin !== raw.replace(/\/$/, "")) {
+                throw new Error("WMS_API_URL debe ser un origen HTTPS sin credenciales, ruta, query ni fragmento");
+              }
+              if (!["local-pocketbase", "cloud-sql"].includes(process.env.WMS_BACKEND_MODE)) {
+                throw new Error("WMS_BACKEND_MODE debe ser local-pocketbase o cloud-sql");
+              }
+            '
+          fi
+      - name: Pruebas y build para Pages
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_WMS_API_URL: ${{ vars.WMS_API_URL || vars.POCKETBASE_URL }}
+          VITE_BACKEND_MODE: ${{ vars.WMS_BACKEND_MODE || 'local-pocketbase' }}
+        run: |
+          npm test
+          npm run lint
+          npm run build
+      - name: Auditar artefacto estático
+        env:
+          WMS_EXPECTED_BASE: /${{ github.event.repository.name }}/
+        run: npm run test:pages-artifact
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

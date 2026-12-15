@@ -1,0 +1,52 @@
+{
+	admin off
+	auto_https off
+}
+
+# URL unica para la LAN: sirve la interfaz compilada y reenvia solo las rutas
+# de API que usa WMS. PocketBase permanece oculto en 127.0.0.1:8085.
+http://:{$WMS_LAN_PORT} {
+	bind {$WMS_LAN_BIND_HOST}
+	request_body {
+		max_size 25MB
+	}
+
+	@blocked_admin {
+		path /_/ /_/* /api/admins /api/admins/* /api/collections/_superusers /api/collections/_superusers/*
+	}
+	handle @blocked_admin {
+		header Cache-Control "no-store"
+		respond "Not found" 404
+	}
+
+	@wms_api {
+		path_regexp allowed ^/api/(?:health|realtime|files/(?:token|(?:users|settings|receipts|quality_checks)/[^/]+/[^/]+)|wms/.*|collections/users/auth-(?:with-password|refresh)|collections/[^/]+/records(?:/[^/]+)?)$
+	}
+	handle @wms_api {
+		header {
+			Cache-Control "no-store"
+			Referrer-Policy "no-referrer"
+			X-Content-Type-Options "nosniff"
+		}
+		reverse_proxy 127.0.0.1:8085 {
+			# La UI es same-origin. Retirar el CORS abierto de PocketBase evita que
+			# otra pagina de la LAN consuma esta API desde el navegador.
+			header_down -Access-Control-Allow-Origin
+			header_down -Access-Control-Allow-Credentials
+			header_down -Access-Control-Allow-Headers
+			header_down -Access-Control-Allow-Methods
+			header_down -Access-Control-Expose-Headers
+			header_down -Access-Control-Max-Age
+		}
+	}
+
+	handle {
+		root * "{$WMS_LAN_WEB_ROOT}"
+		try_files {path} {path}/ /index.html
+		header {
+			Referrer-Policy "no-referrer"
+			X-Content-Type-Options "nosniff"
+		}
+		file_server
+	}
+}

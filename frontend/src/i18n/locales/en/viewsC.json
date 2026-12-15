@@ -1,0 +1,235 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Warehouse overview",
+    "sessionOf": "Session of",
+    "indicadoresVivo": "Live indicators",
+    "accesosRapidos": "Quick actions",
+    "cards": {
+      "lotesLiberados": "Released lots",
+      "lotesLiberadosHint": "available for picking",
+      "cuarentena": "In quarantine",
+      "cuarentenaHint": "awaiting QA inspection",
+      "alertasActivas": "Active alerts",
+      "alertasActivasHint_one": "{{count}} critical",
+      "alertasActivasHint_other": "{{count}} critical",
+      "ubicaciones": "Locations",
+      "ubicacionesHint_one": "{{count}} for allergens",
+      "ubicacionesHint_other": "{{count}} for allergens",
+      "materiales": "Active materials",
+      "materialesHint": "master catalog",
+      "proveedores": "Suppliers",
+      "proveedoresHint": "active in the system"
+    },
+    "accesos": {
+      "recepcionLabel": "Register receipt",
+      "recepcionDesc": "Incoming material",
+      "cuarentenaLabel": "QA inspection",
+      "cuarentenaDesc": "Release / reject",
+      "mapaLabel": "Warehouse map",
+      "mapaDesc": "View occupancy",
+      "despachoLabel": "Dispatch (FEFO)",
+      "despachoDesc": "Suggested outflow"
+    }
+  },
+  "analisis": {
+    "title": "Analytics",
+    "subtitle": "Indicators derived from the event ledger (last 500 transactions)",
+    "indicadores": "Indicators",
+    "topMotivos": "Top outflow reasons",
+    "ultimosMov": "Latest movements",
+    "sinDatos": "No data.",
+    "sinMovimientos": "No movements.",
+    "count": "{{shown}} of {{total}}",
+    "cards": {
+      "entradas": "Inflows",
+      "entradasHint": "{{cantidad}} units",
+      "despachos": "External dispatches",
+      "despachosHint": "{{cantidad}} u. total",
+      "consumos": "Line consumption",
+      "liberaciones": "QA releases",
+      "rechazos": "QA rejections",
+      "tasaRechazo": "Rejection rate"
+    },
+    "th": {
+      "fecha": "Date",
+      "accion": "Action",
+      "delta": "Δ",
+      "motivo": "Reason",
+      "documento": "Document"
+    }
+  },
+  "traza": {
+    "title": "Traceability",
+    "subtitle": "Backward (supplier → receipt) · internal (ledger) · forward (consumption / dispatch)",
+    "buscarLote": "Search lot",
+    "buscarBtn": "Search",
+    "placeholder": "Lot number or GS1 code…",
+    "buscando": "Searching…",
+    "notFound": "No lot found with that number or GS1.",
+    "secAtras": "Backward",
+    "secAtrasSub": "Origin and receipt",
+    "secEstado": "Current status",
+    "secEstadoSub": "Position and availability",
+    "secAdelante": "Forward",
+    "secAdelanteSub": "Outflow summary",
+    "proveedor": "Supplier",
+    "material": "Material",
+    "numLote": "Lot no.",
+    "gs1": "GS1",
+    "recepcion": "Receipt",
+    "vencimiento": "Expiry",
+    "estado": "Status",
+    "cantidad": "Quantity",
+    "ubicacion": "Location",
+    "ultimoMov": "Last mov.",
+    "consumos": "Consumption",
+    "despachos": "Dispatches",
+    "totalSalido": "Total out",
+    "eventos_one": "{{count}} event",
+    "eventos_other": "{{count}} events",
+    "lineaTiempo": "Timeline",
+    "movimientos_one": "{{count}} movement",
+    "movimientos_other": "{{count}} movements",
+    "th": {
+      "fecha": "Date",
+      "accion": "Action",
+      "delta": "Δ",
+      "ubicacion": "Location",
+      "motivo": "Reason",
+      "usuario": "User",
+      "documento": "Document"
+    },
+    "sinMovimientos": "No movements recorded.",
+    "emptyTitle": "Search for a lot",
+    "emptySub": "Type the supplier's lot number or the GS1 code to see its full history."
+  },
+  "alertas": {
+    "title": "Alerts",
+    "subtitle": "Server-side computed events (expirations, stagnation, concentration…)",
+    "countLabelTotales": "total",
+    "countLabel": {
+      "activa": "active",
+      "silenciada": "silenced",
+      "resuelta": "resolved"
+    },
+    "filtros": {
+      "activa": "Active",
+      "silenciada": "Silenced",
+      "resuelta": "Resolved",
+      "all": "All"
+    },
+    "empty": {
+      "activa": "No active alerts",
+      "silenciada": "No silenced alerts",
+      "resuelta": "No resolved alerts",
+      "all": "No alerts"
+    },
+    "emptySub": "The system checks expirations, stagnation and concentration every 10 minutes.",
+    "resolver": "Resolve",
+    "lote": "Lot",
+    "ubicacion": "Location",
+    "tipos": {
+      "vencimiento": "Expired",
+      "proximo_a_vencer": "Near expiry",
+      "estancado": "Stagnant",
+      "concentracion_riesgo": "Concentration",
+      "alergeno_mal_ubicado": "Misplaced allergen",
+      "bajo_inventario": "Low inventory",
+      "cuarentena_excedida": "Quarantine exceeded",
+      "repaletizacion": "Re-palletizing due"
+    }
+  },
+  "exactitud": {
+    "title": "Inventory accuracy",
+    "subtitle": "100% KPI from cycle counts · drill-down by zone and adjustment cause",
+    "todosConteos": "All counts ({{count}})",
+    "kpi": {
+      "exactitud": "Accuracy",
+      "exactitudHint": "{{sinDiff}} of {{contadas}} lines without difference",
+      "lineasContadas": "Lines counted",
+      "lineasContadasHint_one": "{{count}} line total",
+      "lineasContadasHint_other": "{{count}} lines total",
+      "conDiferencia": "With difference",
+      "conDiferenciaHint_one": "{{count}} with adjustment applied",
+      "conDiferenciaHint_other": "{{count}} with adjustment applied",
+      "pendientes": "Pending",
+      "pendientesHint": "with difference, no adjustment applied"
+    },
+    "porZona": "By zone",
+    "porCausa": "By adjustment cause",
+    "sinDatosZona": "No data. Start a cycle count to begin.",
+    "sinAjustes": "No adjustments recorded.",
+    "thZona": {
+      "zona": "Zone",
+      "tipo": "Type",
+      "lineas": "Lines",
+      "contadas": "Counted",
+      "sinDif": "No diff.",
+      "conDif": "With diff.",
+      "exactitud": "Accuracy",
+      "deltaNeto": "Net Δ"
+    },
+    "thCausa": {
+      "causa": "Cause",
+      "ocurrencias": "Occurrences",
+      "deltaAbs": "Absolute Δ",
+      "deltaNeto": "Net Δ",
+      "pctTotal": "% of total adjustments"
+    }
+  },
+  "ubicaciones": {
+    "subtitle": "Catalog of physical positions (racks, rooms)",
+    "countLabel": "locations · {{mostradas}} shown",
+    "buscar": "Search",
+    "placeholder": "Code, label or zone…",
+    "tipo": "Type",
+    "racks": "Racks",
+    "cuartoFrio": "Cold room",
+    "conservacion": "Conservation",
+    "th": {
+      "codigo": "Code",
+      "tipo": "Type",
+      "zona": "Zone",
+      "etiqueta": "Label",
+      "marca": "Mark"
+    },
+    "mostrando": "Showing first 250 of {{total}}. Refine the filter to see the rest."
+  },
+  "qr": {
+    "title": "Location QR labels",
+    "subtitle": "Generate printable sheets with one QR per position · scan them with any USB reader or camera",
+    "countLabel": "selected",
+    "imprimir": "Print ({{count}})",
+    "imprimirTitle": "Opens the browser print dialog",
+    "soloSupervisor": "Supervisor/admin only",
+    "placeholder": "Search code or label…",
+    "todasZonas": "All zones ({{count}})",
+    "deseleccionar": "Deselect {{count}}",
+    "seleccionar": "Select {{count}}",
+    "th": {
+      "codigo": "Code",
+      "zona": "Zone",
+      "etiqueta": "Label",
+      "tipo": "Type"
+    },
+    "sinUbicaciones": "No locations.",
+    "previewTitle_one": "Print preview ({{count}} label)",
+    "previewTitle_other": "Print preview ({{count}} labels)",
+    "zonaLabel": "Zone:"
+  },
+  "scanner": {
+    "placeholder": "Scan or type code (GS1-128 / QR)…",
+    "textoPlano": "Plain text (no GS1 AIs): \"{{texto}}\"",
+    "lote": "Lot:",
+    "vence": "Exp:",
+    "cant": "Qty:",
+    "peso": "Weight:",
+    "camaraTitulo": "Scan with camera",
+    "camaraHint": "Point the camera at the QR or barcode.",
+    "camaraNoSoportado": "This browser can't scan with the camera. Use a USB reader or Chrome on Android.",
+    "camaraHttps": "The camera requires a secure connection (HTTPS). Ask IT to enable HTTPS on the WMS server, or use a USB reader.",
+    "camaraPermiso": "Camera permission denied. Enable it in the browser settings and try again.",
+    "camaraError": "Couldn't start the camera: {{detalle}}"
+  }
+}

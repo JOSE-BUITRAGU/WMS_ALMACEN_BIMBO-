@@ -2898,7 +2898,7 @@ Object.assign(window, { ProjectionMode });
    APP — Shell principal + estado + ruteo entre vistas
    ════════════════════════════════════════════════════════════════════ */
 
-const { useState, useEffect, useMemo, useCallback } = React;
+const { useState, useEffect, useMemo: useMemoApp, useCallback } = React;
 
 function App() {
   const [state, setState] = useState(() => loadState());
@@ -2924,11 +2924,11 @@ function App() {
   // Persist state on change
   useEffect(() => { saveState(state); }, [state]);
 
-  const alerts = useMemo(() => computeAlerts(state), [state]);
-  const typesById = useMemo(() => Object.fromEntries(state.types.map(t => [t.id, t])), [state.types]);
+  const alerts = useMemoApp(() => computeAlerts(state), [state]);
+  const typesById = useMemoApp(() => Object.fromEntries(state.types.map(t => [t.id, t])), [state.types]);
 
   // Mapa de tags por posición (alérgeno/rechazo)
-  const tagByPosId = useMemo(() => {
+  const tagByPosId = useMemoApp(() => {
     const m = {};
     state.layout.racks.forEach(r => {
       if (!r.tags) return;
@@ -2940,7 +2940,7 @@ function App() {
   }, [state.layout]);
 
   // Compute search/filter match set (highlight in map)
-  const { matchSet, dimSet } = useMemo(() => {
+  const { matchSet, dimSet } = useMemoApp(() => {
     const match = new Set();
     const dim = new Set();
     const hasFilter = !!search || filterType !== 'all' || filterStatus !== 'all' || showAlertsOnly || showAllergenOnly || showRechazoOnly;
@@ -3066,7 +3066,7 @@ function App() {
   }, []);
 
   // KPI for top of mgmt view
-  const kpis = useMemo(() => {
+  const kpis = useMemoApp(() => {
     let occupied = 0, reserved = 0, empty = 0, blocked = 0;
     const allP = buildAllPositions(state.layout);
     allP.forEach(p => {

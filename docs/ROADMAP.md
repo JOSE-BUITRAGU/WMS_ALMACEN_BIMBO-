@@ -186,6 +186,10 @@ Una tarea está hecha solo si: cumple su DoD específica · está commiteada y p
 - **Definición de Hecho:** la interfaz abre una sesión administrativa real automáticamente desde el gateway LAN; las operaciones existentes conservan sus permisos y hooks; la build se sincroniza a `backend/pb_public`; la configuración pública queda limitada al gateway LAN y se verifica desde un dispositivo de la red.
 - **Validación CI:** corregir el error de ESLint en la inicialización de la sesión y comprobar el gate de frontend sin publicar Pages.
 
+## F9-02 — Declaración duplicada en el HTML antiguo
+- **Estado:** ☑ corregido y validado en origen aislado; pendiente de revisión.
+- **Definición de Hecho:** eliminar el diagnóstico de declaración duplicada de `useMemo` mediante un alias local, preservar el funcionamiento del HTML antiguo y comprobarlo en un origen aislado sin modificar datos operativos.
+
 ## F8-09 — Proyección TV legible por escenas
 - **Estado:** ✅ Implementado en `fase-8/F8-09-proyeccion-tv-legible`.
 - **Objetivo:** convertir la proyección del Mapa en una presentación legible a distancia, usando todo el ancho del televisor y separando la información que competía por espacio.

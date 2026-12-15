@@ -15,6 +15,14 @@
 
 ---
 
+## 2026-12-15 — F9-02: declaración duplicada en HTML antiguo
+- **Tarea(s):** F9-02.
+- **Hecho:** se asignó el alias `useMemoApp` a la segunda declaración y a sus usos; no se modificó PocketBase ni sus datos.
+- **Validación:** VS Code sin errores en el HTML; carga y navegación Mapa/Historial sin errores JavaScript, comprobadas en localhost aislado.
+- **Bloqueos:** ninguno para la corrección; F9-01 sigue pendiente de validación física en LAN y de revisión.
+- **Siguiente paso:** revisar la rama y retomar F9-01 sin activar Pages sin autorización.
+- **Commit:** consultar historial de la rama `fase-9/F9-02-legacy-usememo`.
+
 ## 2026-12-15 — F9-01: corrección de validación CI
 - **Tarea(s):** F9-01.
 - **Hecho:** se eliminó una actualización redundante de estado que provocaba el fallo de ESLint en GitHub Actions; el estado inicial continúa derivándose de la sesión existente.

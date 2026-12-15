@@ -15,6 +15,14 @@
 
 ---
 
+## 2026-12-15 — F9-01: corrección de validación CI
+- **Tarea(s):** F9-01.
+- **Hecho:** se eliminó una actualización redundante de estado que provocaba el fallo de ESLint en GitHub Actions; el estado inicial continúa derivándose de la sesión existente.
+- **Validación:** pendiente en GitHub Actions; npm no está disponible en este equipo.
+- **Bloqueos:** siguen pendientes la sincronización de `pb_public` y la validación física en LAN. Pages no se desplegó.
+- **Siguiente paso:** revisar CI en la rama y mantener la publicación de Pages pendiente de autorización.
+- **Commit:** consultar historial de la rama `fase-9/F9-01-validacion-ci`.
+
 ## 2026-12-12 — F9-01: acceso operativo sin login
 - **Tarea(s):** F9-01
 - **Hecho:** se añadió auto-autenticación administrativa desde el gateway LAN mediante `/api/wms/public-auth`; el frontend ya no muestra el login al abrir el WMS.

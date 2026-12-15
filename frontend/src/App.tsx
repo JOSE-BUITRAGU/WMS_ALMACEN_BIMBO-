@@ -71,7 +71,6 @@ export function App() {
   // activa del mismo PocketBase; el gateway y el backend siguen siendo LAN.
   useEffect(() => {
     if (pb.authStore.isValid) {
-      setAuthed(true);
       return;
     }
 

@@ -184,6 +184,7 @@ Una tarea está hecha solo si: cumple su DoD específica · está commiteada y p
 - **Estado:** ◐ en validación local.
 - **Solicitud:** permitir entrar al WMS completo sin mostrar el formulario de autenticación.
 - **Definición de Hecho:** la interfaz abre una sesión administrativa real automáticamente desde el gateway LAN; las operaciones existentes conservan sus permisos y hooks; la build se sincroniza a `backend/pb_public`; la configuración pública queda limitada al gateway LAN y se verifica desde un dispositivo de la red.
+- **Validación CI:** corregir el error de ESLint en la inicialización de la sesión y comprobar el gate de frontend sin publicar Pages.
 
 ## F8-09 — Proyección TV legible por escenas
 - **Estado:** ✅ Implementado en `fase-8/F8-09-proyeccion-tv-legible`.

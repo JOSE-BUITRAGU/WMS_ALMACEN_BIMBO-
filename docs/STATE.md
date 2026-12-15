@@ -11,6 +11,7 @@
 - **Cambios clave:** el frontend solicita una sesión real al endpoint LAN `/api/wms/public-auth` y `PocketBase` usa un usuario administrador activo para conservar el comportamiento operativo existente.
 - **Riesgo:** elimina la barrera de autenticación para quien llegue a la URL LAN; mantener el gateway fuera de exposición pública.
 - **Siguiente paso:** construir/sincronizar `pb_public`, reiniciar PocketBase para cargar el hook y probar acceso desde navegador y tableta.
+- **Corrección CI:** en la rama `fase-9/F9-01-validacion-ci` se elimina una actualización redundante del estado de autenticación que hacía fallar ESLint. La validación en GitHub está pendiente; este equipo no dispone de npm. No se ha desplegado Pages ni actualizado `pb_public`.
 
 ## Estado de esta rama — F8-14
 - **Tarea:** incorporar el layout físico 3D al slideshow y al mapa operativo, además de títulos editables y una referencia inequívoca del eje de espejo.

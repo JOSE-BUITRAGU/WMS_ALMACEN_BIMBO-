@@ -1,10 +1,23 @@
 import { describe, it, expect } from "vitest";
 import {
   cajaEnvolvente, encuadre, LIENZO_COMPLETO, pxLienzo,
-  fuenteCabecera, fuenteMeta, fuenteCeldaOcupada, fuenteNumero, PISOS_PROYECCION,
+  fuenteCabecera, fuenteMeta, fuenteCeldaOcupada, fuenteNumero, PISOS_PROYECCION, segundosPorVista,
 } from "./proyeccion";
 
 const CW = 1920, CH = 1080;
+
+describe("segundosPorVista", () => {
+  it("mantiene cada vista durante dos minutos por defecto o ante valores inválidos", () => {
+    expect(segundosPorVista(null)).toBe(120);
+    expect(segundosPorVista("")).toBe(120);
+    expect(segundosPorVista("inválido")).toBe(120);
+  });
+  it("conserva el intervalo configurado y sus límites existentes", () => {
+    expect(segundosPorVista("30")).toBe(30);
+    expect(segundosPorVista("1")).toBe(8);
+    expect(segundosPorVista("999")).toBe(180);
+  });
+});
 
 describe("cajaEnvolvente", () => {
   it("sin cajas devuelve el lienzo completo (comportamiento previo)", () => {

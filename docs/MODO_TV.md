@@ -160,7 +160,7 @@ La vista `?tv=1` ya no comprime todo el almacén y los paneles en una sola image
 4. alérgenos y aditivos, en una o dos escenas compactas;
 5. resumen operativo.
 
-La barra superior ofrece anterior, pausa y siguiente. El intervalo predeterminado es 22 segundos; se cambia en la URL con `cicloVista`, por ejemplo `?tv=1&cicloVista=30`. Los controles existentes de POI, tamaño de texto y tema continúan disponibles.
+La barra superior ofrece anterior, pausa y siguiente. Cada escena dura **120 segundos** por defecto; al terminar la última, la presentación vuelve a la primera y sigue repitiéndose mientras esté abierta y no se pause. El intervalo se cambia en la URL con `cicloVista`, por ejemplo `?tv=1&cicloVista=30` (entre 8 y 180 segundos). Los controles existentes de POI, tamaño de texto y tema continúan disponibles.
 
 ### Paginación operativa y cuartos activos
 

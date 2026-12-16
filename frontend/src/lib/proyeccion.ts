@@ -8,6 +8,12 @@ export interface Caja { x: number; y: number; w: number; h: number }
 
 export const LIENZO_COMPLETO: Caja = { x: 0, y: 0, w: 100, h: 100 };
 
+export function segundosPorVista(raw: string | null): number {
+  if (raw === null || raw === "") return 120;
+  const segundos = Number(raw);
+  return Number.isFinite(segundos) ? Math.min(180, Math.max(8, segundos)) : 120;
+}
+
 /**
  * Caja envolvente (en % del lienzo) de un conjunto de cajas, con margen.
  * Si no hay cajas devuelve el lienzo completo (comportamiento previo).

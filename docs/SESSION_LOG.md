@@ -15,6 +15,15 @@
 
 ---
 
+## 2026-12-16 — F9-03: proyección prolongada y continua
+- **Tarea(s):** F9-03.
+- **Hecho:** la proyección en vivo usa 120 segundos por vista por defecto; se conserva la duración configurable y el recorrido continuo. La exportación USB no se modificó.
+- **Validación:** 22 pruebas de proyección, lint, build y auditoría Pages aprobados; navegador aislado con reloj simulado: cambio a los 120 s, dos vueltas, pausa y reanudación. Sin conexión a datos operativos durante la prueba.
+- **Decisiones:** ninguna ADR; duración confirmada por el usuario.
+- **Bloqueos:** `git pull` falló por falta de upstream en la rama inicial. No se sincronizó `backend/pb_public`: su punto de entrada contiene diferencias operativas frente a la compilación.
+- **Siguiente paso:** revisar la publicación preservando el acceso operativo y verificar el TV físico.
+- **Commit:** consultar historial de la rama `fase-9/F9-03-proyeccion-dos-minutos`.
+
 ## 2026-12-15 — F9-02: declaración duplicada en HTML antiguo
 - **Tarea(s):** F9-02.
 - **Hecho:** se asignó el alias `useMemoApp` a la segunda declaración y a sus usos; no se modificó PocketBase ni sus datos.

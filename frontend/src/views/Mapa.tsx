@@ -16,7 +16,7 @@ import { usePlanta, fmtFecha } from "../lib/planta";
 import { BrandMark } from "../components/Brand";
 import { ProjectionDeck, type ProjectionDeckScene } from "../components/ProjectionDeck";
 import { Warehouse3D } from "../components/Warehouse3D";
-import { cajaEnvolvente, encuadre, LIENZO_COMPLETO, fuenteAjustada, fuenteCabecera, fuenteMeta, fuenteCeldaOcupada, fuenteNumero, pxLienzo, PISOS_PROYECCION } from "../lib/proyeccion";
+import { cajaEnvolvente, encuadre, LIENZO_COMPLETO, fuenteAjustada, fuenteCabecera, fuenteMeta, fuenteCeldaOcupada, fuenteNumero, pxLienzo, PISOS_PROYECCION, segundosPorVista } from "../lib/proyeccion";
 // F8: la semántica de lentes/colores y la geometría por defecto viven en libs
 // compartidas (las usan también RackDetalle, AyudaMapa y el export TV/USB).
 import { colorControl, diasSinSalida, resumenCantidad, CTRL_ROJO, CTRL_AMBAR, CTRL_VERDE, ABC_A, ABC_B, ABC_C, ROTACION_LENTA_DIAS, REPALETIZADO_DIAS, type Lente } from "../lib/lentes";
@@ -240,14 +240,7 @@ export function Mapa({ tv }: { tv?: boolean } = {}) {
     const v = Number(new URLSearchParams(window.location.search).get("ciclo"));
     return v >= 5 && v <= 120 ? v : 15;
   })();
-  // Ritmo del deck completo: ?cicloVista=22. Se limita para evitar cambios
-  // demasiado rápidos en una pantalla que se consulta a varios metros.
-  const cicloVista = (() => {
-    const raw = new URLSearchParams(window.location.search).get("cicloVista");
-    if (raw === null || raw === "") return 22;
-    const v = Number(raw);
-    return Number.isFinite(v) ? Math.min(180, Math.max(8, v)) : 22;
-  })();
+  const cicloVista = segundosPorVista(new URLSearchParams(window.location.search).get("cicloVista"));
   // F6-53: anti burn-in — la proyección se desplaza ±1px en un ciclo lento
   // (imperceptible, evita quemar paneles OLED/LCD 24/7) y se atenúa de noche
   // según el horario del kiosko: ?noche=HH-HH (&brilloNoche=0.3..1, def 0.45).

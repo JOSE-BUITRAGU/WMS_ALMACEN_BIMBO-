@@ -190,6 +190,10 @@ Una tarea está hecha solo si: cumple su DoD específica · está commiteada y p
 - **Estado:** ☑ corregido y validado en origen aislado; pendiente de revisión.
 - **Definición de Hecho:** eliminar el diagnóstico de declaración duplicada de `useMemo` mediante un alias local, preservar el funcionamiento del HTML antiguo y comprobarlo en un origen aislado sin modificar datos operativos.
 
+## F9-03 — Proyección prolongada y continua
+- **Estado:** ☑ implementado y validado localmente; pendiente despliegue y verificación en el TV de planta.
+- **Definición de Hecho:** cada vista de la proyección en vivo permanece 120 segundos por defecto; el carrusel recorre todas las vistas y vuelve a empezar continuamente mientras no esté pausado. Se conserva `cicloVista` como configuración opcional y se verifican el tiempo, el bucle y los controles existentes. La exportación a USB no cambia.
+
 ## F8-09 — Proyección TV legible por escenas
 - **Estado:** ✅ Implementado en `fase-8/F8-09-proyeccion-tv-legible`.
 - **Objetivo:** convertir la proyección del Mapa en una presentación legible a distancia, usando todo el ancho del televisor y separando la información que competía por espacio.
@@ -203,7 +207,7 @@ Una tarea está hecha solo si: cumple su DoD específica · está commiteada y p
   - [x] Cada página de categorías, vencimientos, no-rotación, cuarentena y POI es una escena del deck externo; no existe un segundo temporizador que pueda saltarlas.
   - [x] Los cuartos inactivos o todavía en borrador quedan excluidos del carrusel.
   - [x] `lint`, Vitest, build y auditoría del artefacto estático pasan; `pb_public` queda sincronizado.
-- **Configuración:** `?cicloVista=30` cambia los segundos por escena (22 s por defecto; rango 8–180 s).
+- **Configuración:** `?cicloVista=30` cambia los segundos por escena (120 s por defecto desde F9-03; rango 8–180 s).
 
 ## F8-10 — Deck de proyección tipo PowerPoint
 - **Estado:** ✅ Implementado en `fix/F8-10-powerpoint-projection-deck`.

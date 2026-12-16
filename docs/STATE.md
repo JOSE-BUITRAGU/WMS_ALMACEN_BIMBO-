@@ -5,7 +5,15 @@
 
 ---
 
-## Tarea activa — F9-02
+## Tarea activa — F9-03
+- **Tarea:** prolongar cada vista de la proyección y mantener el carrusel continuo.
+- **Estado:** implementado y validado localmente en `fase-9/F9-03-proyeccion-dos-minutos`; sin despliegue.
+- **Cambios:** 120 segundos por vista por defecto; se conserva `cicloVista` y la repetición continua. La exportación USB no cambia.
+- **Validación:** pruebas de proyección 22/22, lint, build y auditoría Pages; navegador aislado con reloj simulado comprobó duración, dos vueltas y pausa/reanudación.
+- **Bloqueos:** `git pull` no pudo ejecutarse porque la rama inicial no tenía upstream; `backend/pb_public` difiere de la build y no se reemplazó para evitar alterar el acceso operativo.
+- **Siguiente paso:** revisar y desplegar la compilación sin perder las diferencias operativas de `pb_public`; verificar en el TV físico.
+
+## Tarea anterior — F9-02
 - **Tarea:** eliminar el aviso de declaración duplicada de `useMemo` en el HTML antiguo.
 - **Estado:** corregido y probado en un origen local aislado; pendiente de revisión en la rama `fase-9/F9-02-legacy-usememo`.
 - **Validación:** VS Code no reporta errores en el HTML; la página carga y permite navegar entre Mapa e Historial sin errores JavaScript. No se modificaron datos de PocketBase.
